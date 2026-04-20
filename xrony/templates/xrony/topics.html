@@ -1,0 +1,9 @@
+  <div>
+                 <h4>
+                  <a href=" {% url 'home'%}"> All topics </
+                 </h4>
+             {% for topic in topics%}                 <h4>
+                     <a href=" {% url 'home'%}?q={{topic.name}}"> {{topic.name}}</a>
+                 </h4>
+                 {% endfor %}
+             </div>

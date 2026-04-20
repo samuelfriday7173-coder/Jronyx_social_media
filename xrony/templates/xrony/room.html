@@ -1,0 +1,40 @@
+{% extends 'xrony/main.html' %}
+
+{% block content %}
+<style>
+    .room_container{
+        display: grid;
+        grid-template-columns: 3fr 1fr
+    }
+</style>
+<div class ="room_container">
+<div class="message-container">
+    <h1>{{rooms.name}}</h1>
+    <h3>{{rooms.description}}</h3>
+
+    {% for message in room_message %}
+     <small>@{{message.messenger}}</small>   
+    <small> {{message.created|timesince}}</small> 
+    <br>  
+     <p> {{message.text}}
+     <br>
+     <a href="{% url 'delete-message' message.id %}">delete</a>
+     
+     <hr>
+    {% endfor %}
+    {% if request.user.is_authenticated %}
+        <form method="POST">
+        {% csrf_token %}
+            <input type="text" placeholder="type tour message here" name="body">
+        </form>
+    {% endif %}
+</div>
+<div class="participant">
+    <h2>Participant<h2>
+    {% for user in participants %}
+        <di><p>@{{user.username}}<p><div>
+    {% endfor %}
+</div>
+</div>
+{% endblock content%}
+

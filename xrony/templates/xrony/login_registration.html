@@ -1,0 +1,27 @@
+{% extends 'xrony/main.html'%}
+
+{% block content%}
+{% if page == 'loginPage'%}
+    <div>
+    <form method='POST'>
+    {%csrf_token%}
+    <input type ="text" name="username"placeholder='username'>
+    <input type='password' name="password"placeholder='password'>
+    <input type='submit' value='submit'>
+  </form>
+  <p>Don't have account?</p>
+  <br>
+  <a href ="{% url 'registration'%}"> Sign up</a>
+  </div>
+ {% else %}
+ <div>
+ <form method="POST">
+    {% csrf_token%}
+    {{form.as_p}}
+ <input type='submit' value='Submit'>
+ </form>
+ <p>You have account already?</p>
+ <a href ='{% url "login-page"%}'> Login</a>
+{% endif %}
+    
+{% endblock%}

@@ -1,0 +1,22 @@
+{% extends 'xrony/main.html'%}
+
+{% block content%}
+<style>
+    .profile_container{
+        display: grid;
+        grid-template-columns: 1fr 3fr 1fr
+    }
+</style>
+<h2>{{user.username}}</h2>
+<div class=' profile_container '>
+    <div>
+    {% include 'xrony/topics.html'%}
+    </div>
+    <div>
+        {% include 'xrony/room_details.html'%}
+    </div>
+    <div>{% include 'xrony/activity_feed.html'%}</div>
+    
+</div>
+    
+{% endblock%}

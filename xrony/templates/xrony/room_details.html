@@ -1,0 +1,24 @@
+     <div>
+
+     {% for room in rooms%}
+         <div>
+
+
+             <h4>
+                  <a href="{%url 'room' room.id %}">{{room.name}}</a>
+             </h4>
+             <h5>
+                 {{room.topic}}
+             </h5>
+
+             <h5>
+               <a href ="{% url 'profile-page' room.host.id%}">@{{room.host}}</a>
+             </h5>
+             {% if request.user.is_authenticated%}
+             <a href="{% url 'update-room' room.id%}">update</a>
+            <a href="{% url 'delete-room' room.id%}">delete</a>
+             {% endif%}
+             <hr>
+        </div>
+     {% endfor %}
+    </div>
